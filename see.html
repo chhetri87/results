@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEE Result Checker | Nepal Education Portal</title>
+  <meta name="description"
+    content="Check your SEE (Secondary Education Examination) result online. Enter your symbol number to view GPA, grades, and subject-wise marks." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <style>
+    /* ── Extra styles specific to SEE page ── */
+    .see-form-wrapper {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 40px;
+      margin-top: 40px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-family: var(--font-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-control {
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: var(--transition);
+      background: var(--off-white);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(10, 61, 98, 0.1);
+    }
+
+    .form-control::placeholder {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .form-submit-row {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    select.form-control {
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .see-form-wrapper {
+        padding: 24px 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────────── -->
+  <nav class="navbar" role="navigation">
+    <div class="container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo">NE</div>
+        <div class="nav-brand-text">
+          <div class="brand-title">Results Portal</div>
+          <div class="brand-sub">Powered by Dipesh</div>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="see.html" class="active">SEE</a>
+        <a href="plus2.html">+2</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">🏠 Home</a>
+    <a href="see.html" class="active">📋 SEE Results</a>
+    <a href="plus2.html">🎓 +2 Education</a>
+    <a href="index.html#contact">📞 Contact</a>
+  </div>
+
+  <!-- ── Hero ───────────────────────────────────────────────── -->
+  <section class="hero hero-sm">
+    <div class="hero-pattern"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">📋 Secondary Education Examination</div>
+      <h1>SEE Result Checker</h1>
+      <p class="hero-sub">
+        Check your Secondary Education Examination (SEE) result online.
+        Published by the National Examination Board (NEB), Nepal.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Result Checker Section ─────────────────────────────── -->
+  <section class="section-pad">
+    <div class="container">
+      <div style="max-width:700px; margin:0 auto">
+
+        <!-- Form Card -->
+        <div class="see-form-wrapper">
+          <div class="text-center mb-3">
+            <div style="font-size:2.5rem;margin-bottom:10px">🔍</div>
+            <h2 style="font-family:var(--font-main);font-size:1.4rem;font-weight:700;color:var(--primary)">
+              Check SEE Result
+            </h2>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-top:6px">
+              Enter your details exactly as on your admit card
+            </p>
+          </div>
+
+          <form id="seeResultForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="symbolNumber">Symbol Number <span style="color:red">*</span></label>
+                <input type="text" id="symbolNumber" name="symbol_number" class="form-control"
+                  placeholder="e.g. 12345678" maxlength="10" inputmode="numeric" pattern="\d{7,10}" required
+                  autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label for="districtSelect">District <span style="color:red">*</span></label>
+                <select id="districtSelect" name="district" class="form-control" required>
+                  <option value="">— Select Your District —</option>
+                  <optgroup label="Province No. 1 (Koshi)">
+                    <option value="taplejung">Taplejung</option>
+                    <option value="sankhuwasabha">Sankhuwasabha</option>
+                    <option value="solukhumbu">Solukhumbu</option>
+                    <option value="okhaldhunga">Okhaldhunga</option>
+                    <option value="khotang">Khotang</option>
+                    <option value="bhojpur">Bhojpur</option>
+                    <option value="dhankuta">Dhankuta</option>
+                    <option value="terhathum">Terhathum</option>
+                    <option value="panchthar">Panchthar</option>
+                    <option value="ilam">Ilam</option>
+                    <option value="jhapa">Jhapa</option>
+                    <option value="morang">Morang</option>
+                    <option value="sunsari">Sunsari</option>
+                    <option value="udayapur">Udayapur</option>
+                  </optgroup>
+                  <optgroup label="Province No. 2 (Madhesh)">
+                    <option value="saptari">Saptari</option>
+                    <option value="siraha">Siraha</option>
+                    <option value="dhanusha">Dhanusha</option>
+                    <option value="mahottari">Mahottari</option>
+                    <option value="sarlahi">Sarlahi</option>
+                    <option value="rautahat">Rautahat</option>
+                    <option value="bara">Bara</option>
+                    <option value="parsa">Parsa</option>
+                  </optgroup>
+                  <optgroup label="Bagmati Province">
+                    <option value="sindhuli">Sindhuli</option>
+                    <option value="ramechhap">Ramechhap</option>
+                    <option value="dolakha">Dolakha</option>
+                    <option value="sindhupalchok">Sindhupalchok</option>
+                    <option value="kavrepalanchok">Kavrepalanchok</option>
+                    <option value="lalitpur">Lalitpur</option>
+                    <option value="bhaktapur">Bhaktapur</option>
+                    <option value="kathmandu">Kathmandu</option>
+                    <option value="nuwakot">Nuwakot</option>
+                    <option value="rasuwa">Rasuwa</option>
+                    <option value="dhading">Dhading</option>
+                    <option value="makwanpur">Makwanpur</option>
+                    <option value="chitwan">Chitwan</option>
+                  </optgroup>
+                  <optgroup label="Gandaki Province">
+                    <option value="gorkha">Gorkha</option>
+                    <option value="lamjung">Lamjung</option>
+                    <option value="tanahu">Tanahu</option>
+                    <option value="syangja">Syangja</option>
+                    <option value="kaski">Kaski</option>
+                    <option value="manang">Manang</option>
+                    <option value="mustang">Mustang</option>
+                    <option value="myagdi">Myagdi</option>
+                    <option value="parbat">Parbat</option>
+                    <option value="baglung">Baglung</option>
+                    <option value="nawalpur">Nawalpur</option>
+                  </optgroup>
+                  <optgroup label="Lumbini Province">
+                    <option value="arghakhanchi">Arghakhanchi</option>
+                    <option value="gulmi">Gulmi</option>
+                    <option value="palpa">Palpa</option>
+                    <option value="nawalparasi">Nawalparasi</option>
+                    <option value="rupandehi">Rupandehi</option>
+                    <option value="kapilbastu">Kapilbastu</option>
+                    <option value="dang">Dang</option>
+                    <option value="banke">Banke</option>
+                    <option value="bardiya">Bardiya</option>
+                    <option value="pyuthan">Pyuthan</option>
+                    <option value="rolpa">Rolpa</option>
+                    <option value="rukum_east">Rukum East</option>
+                  </optgroup>
+                  <optgroup label="Karnali Province">
+                    <option value="dolpa">Dolpa</option>
+                    <option value="mugu">Mugu</option>
+                    <option value="humla">Humla</option>
+                    <option value="jumla">Jumla</option>
+                    <option value="kalikot">Kalikot</option>
+                    <option value="dailekh">Dailekh</option>
+                    <option value="jajarkot">Jajarkot</option>
+                    <option value="rukum_west">Rukum West</option>
+                    <option value="salyan">Salyan</option>
+                    <option value="surkhet">Surkhet</option>
+                  </optgroup>
+                  <optgroup label="Sudurpashchim Province">
+                    <option value="kailali">Kailali</option>
+                    <option value="kanchanpur">Kanchanpur</option>
+                    <option value="dadeldhura">Dadeldhura</option>
+                    <option value="baitadi">Baitadi</option>
+                    <option value="darchula">Darchula</option>
+                    <option value="doti">Doti</option>
+                    <option value="achham">Achham</option>
+                    <option value="bajura">Bajura</option>
+                    <option value="bajhang">Bajhang</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row mt-2">
+              <div class="form-group">
+                <label for="fullName">Full Name (Optional)</label>
+                <input type="text" id="fullName" name="fullname" class="form-control" placeholder="Your full name"
+                  autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="mobileNumber">Mobile Number (Optional)</label>
+                <input type="tel" id="mobileNumber" name="mobile" class="form-control" placeholder="98XXXXXXXX"
+                  maxlength="10" inputmode="numeric" autocomplete="tel" />
+              </div>
+            </div>
+
+            <div class="form-submit-row">
+              <button type="submit" class="btn btn-primary btn-lg" id="searchBtn">
+                🔍 Check Result
+              </button>
+              <p class="form-note">
+                🔒 Your data is securely sent via our server. Symbol number is not exposed.
+              </p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Loading -->
+        <div class="loading-overlay" id="loadingOverlay">
+          <div class="spinner"></div>
+          <p class="loading-text">Fetching your result from NEB server…</p>
+        </div>
+
+        <!-- Error Box -->
+        <div class="error-box" id="errorBox" role="alert">
+          <span class="error-icon">⚠️</span>
+          <div>
+            <div class="error-title">Could not fetch result</div>
+          </div>
+        </div>
+
+        <!-- ── Result Card ───────────────────────────────────── -->
+        <div class="result-card" id="resultCard" aria-live="polite">
+          <div class="result-card-header">
+            <div class="result-avatar" id="resAvatar">?</div>
+            <div>
+              <div class="result-name" id="resName">—</div>
+              <div class="result-meta" id="resSymbol">Symbol No: —</div>
+            </div>
+            <div class="result-status-badge" id="resStatus"></div>
+          </div>
+          <div class="result-card-body">
+
+            <!-- GPA Display -->
+            <div class="result-gpa-display">
+              <div class="result-gpa-num" id="resGPA">—</div>
+              <div class="result-gpa-label">Grade Point Average (GPA)</div>
+              <div class="result-gpa-division" id="resDivision">—</div>
+            </div>
+
+            <!-- Info Grid -->
+            <div class="result-info-grid">
+              <div class="result-info-item">
+                <div class="result-info-label">School / Institution</div>
+                <div class="result-info-value" id="resSchool">—</div>
+              </div>
+              <div class="result-info-item">
+                <div class="result-info-label">District</div>
+                <div class="result-info-value" id="resDistrict">—</div>
+              </div>
+              <div class="result-info-item">
+                <div class="result-info-label">Date of Birth</div>
+                <div class="result-info-value" id="resDOB">—</div>
+              </div>
+              <div class="result-info-item">
+                <div class="result-info-label">Exam Year (B.S.)</div>
+                <div class="result-info-value" id="resExamYear">—</div>
+              </div>
+              <div class="result-info-item">
+                <div class="result-info-label">Examination</div>
+                <div class="result-info-value" id="resExamType">—</div>
+              </div>
+              <div class="result-info-item">
+                <div class="result-info-label">Examination Board</div>
+                <div class="result-info-value" id="resBoard">—</div>
+              </div>
+            </div>
+
+            <!-- Subject Grades -->
+            <h3
+              style="font-family:var(--font-main);font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:14px">
+              📊 Subject-wise Grade Sheet
+            </h3>
+            <div style="overflow-x:auto">
+              <table class="grade-table">
+                <thead>
+                  <tr>
+                    <th>SN</th>
+                    <th>Code</th>
+                    <th>Subject</th>
+                    <th>Credit</th>
+                    <th>Grade</th>
+                    <th>GPA</th>
+                  </tr>
+                </thead>
+                <tbody id="subjectsTableBody">
+                  <tr>
+                    <td colspan="6" style="text-align:center;color:#999">No subject data</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="margin-top:20px;text-align:center">
+              <button onclick="window.print()" class="btn btn-outline btn-sm">🖨️ Print Result</button>
+              <span style="margin:0 8px;color:var(--border)">|</span>
+              <button onclick="document.getElementById('resultCard').classList.remove('active')" class="btn btn-sm"
+                style="background:var(--light-grey);color:var(--text-dark)">
+                ✕ Close
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section><!-- /result checker -->
+
+  <!-- ── SEE Information Tabs ────────────────────────────────── -->
+  <section class="section-pad" style="background:var(--off-white)">
+    <div class="container">
+      <div class="mb-3">
+        <h2 class="section-title">About SEE Examination</h2>
+        <p class="section-subtitle">Everything you need to know about the Secondary Education Examination</p>
+      </div>
+      <div class="info-tab-list">
+        <button class="info-tab active" data-tab="tab-overview">Overview</button>
+        <button class="info-tab" data-tab="tab-grading">Grading System</button>
+        <button class="info-tab" data-tab="tab-subjects">Subjects</button>
+        <button class="info-tab" data-tab="tab-schedule">Schedule</button>
+      </div>
+
+      <!-- Overview -->
+      <div id="tab-overview" class="info-tab-content active card card-body">
+        <div class="info-highlight-box">
+          <strong>What is SEE?</strong>
+          <p style="margin-top:8px;font-size:0.9rem;line-height:1.7">
+            The Secondary Education Examination (SEE) — formerly known as the School Leaving Certificate (SLC) —
+            is a national examination conducted by the National Examination Board (NEB) of Nepal.
+            It is held at the end of Grade 10 and is the gateway to higher secondary education (+2).
+          </p>
+        </div>
+        <ul class="info-list">
+          <li>Conducted annually by the National Examination Board (NEB), Nepal</li>
+          <li>Taken by students at the end of Grade 10 across all 77 districts</li>
+          <li>Graded on a 4.0 GPA scale using letter grades (A+, A, B+, B, C+, C, D)</li>
+          <li>Results are typically published within 2 months of the examination</li>
+          <li>Minimum passing GPA: 1.6 (Grade D in all subjects)</li>
+          <li>Students with GPA ≥ 2.8 can apply for Science stream in +2</li>
+        </ul>
+      </div>
+
+      <!-- Grading -->
+      <div id="tab-grading" class="info-tab-content card card-body">
+        <div class="info-highlight-box">
+          <strong>NEB Grading Scale (4.0 GPA System)</strong>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="grade-table">
+            <thead>
+              <tr>
+                <th>Letter Grade</th>
+                <th>Grade Point</th>
+                <th>Percentage Range</th>
+                <th>Division</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="grade-chip grade-A-plus">A+</span></td>
+                <td>4.0</td>
+                <td>90–100%</td>
+                <td>Distinction</td>
+              </tr>
+              <tr>
+                <td><span class="grade-chip grade-A">A</span></td>
+                <td>3.6</td>
+                <td>80–89%</td>
+                <td>Distinction</td>
+              </tr>
+              <tr>
+                <td><span class="grade-chip grade-B-plus">B+</span></td>
+                <td>3.2</td>
+                <td>70–79%</td>
+                <td>First Division</td>
+              </tr>
+              <tr>
+                <td><span class="grade-chip grade-B">B</span></td>
+                <td>2.8</td>
+                <td>60–69%</td>
+                <td>Second Division</td>
+              </tr>
+              <tr>
+                <td><span class="grade-chip grade-C-plus">C+</span></td>
+                <td>2.4</td>
+                <td>50–59%</td>
+                <td>Third Division</td>
+              </tr>
+              <tr>
+                <td><span class="grade-chip grade-C">C</span></td>
+                <td>2.0</td>
+                <td>40–49%</td>
+                <td>Third Division</td>
+              </tr>
+              <tr>
+                <td><span class="grade-chip grade-D">D+</span></td>
+                <td>1.6</td>
+                <td>35–39%</td>
+                <td>Pass</td>
+              </tr>
+              <tr>
+                <td><span class="grade-chip grade-D">D</span></td>
+                <td>1.2</td>
+                <td>30–34%</td>
+                <td>May Appear</td>
+              </tr>
+              <tr>
+                <td><span class="grade-chip" style="background:#fee;color:#c00">NG</span></td>
+                <td>0.0</td>
+                <td>Below 30%</td>
+                <td>Not Graded</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Subjects -->
+      <div id="tab-subjects" class="info-tab-content card card-body">
+        <div class="info-highlight-box">
+          <strong>Compulsory &amp; Optional Subjects for SEE</strong>
+        </div>
+        <ul class="info-list">
+          <li><strong>Compulsory Nepali</strong> — 100 Full Marks (75 Theory + 25 Internal)</li>
+          <li><strong>Compulsory English</strong> — 100 Full Marks (75 Theory + 25 Internal)</li>
+          <li><strong>Mathematics</strong> — 100 Full Marks (75 Theory + 25 Internal)</li>
+          <li><strong>Science and Technology</strong> — 100 Full Marks (75 Theory + 25 Internal)</li>
+          <li><strong>Social Studies and HPE</strong> — 100 Full Marks (75 Theory + 25 Internal)</li>
+          <li><strong>Optional Subject</strong> — Optional Mathematics / Computer Science / Economics / Other</li>
+        </ul>
+      </div>
+
+      <!-- Schedule -->
+      <div id="tab-schedule" class="info-tab-content card card-body">
+        <div class="info-highlight-box">
+          <strong>SEE 2081 Examination Schedule (Tentative)</strong>
+        </div>
+        <ul class="info-list">
+          <li>📅 <strong>Chaitra 15, 2081</strong> — Compulsory Nepali</li>
+          <li>📅 <strong>Chaitra 17, 2081</strong> — Compulsory English</li>
+          <li>📅 <strong>Chaitra 19, 2081</strong> — Mathematics</li>
+          <li>📅 <strong>Chaitra 21, 2081</strong> — Science and Technology</li>
+          <li>📅 <strong>Chaitra 23, 2081</strong> — Social Studies &amp; HPE</li>
+          <li>📅 <strong>Chaitra 25, 2081</strong> — Optional Subject</li>
+          <li>🔔 Results expected: Ashadh 2082 (approximately 2–3 months after exam)</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="footer-logo-icon">NE</div>
+            <div class="footer-logo-text">Results Information Portal</div>
+          </div>
+          <p class="footer-desc">
+            Official digital platform of the Results Information Portal,
+            Government of Nepal for SEE results and education services.
+          </p>
+        </div>
+        <div>
+          <h4>Related Links</h4>
+          <ul class="footer-links">
+            <li><a href="https://neb.gov.np" target="_blank">› NEB Nepal</a></li>
+            <li><a href="plus2.html">› +2 Admission</a></li>
+            <li><a href="https://moest.gov.np" target="_blank">› MoEST</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>&copy; 2082 Results Information Portal. All rights reserved.</span>
+        <div class="disclaimer-badge">⚠️ Beware of Fake Portals</div>
+        <span>Designed &amp; Maintained by Dipesh</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop" title="Back to top">▲</button>
+  <script src="script.js"></script>
+</body>
+
+</html>
